@@ -1,0 +1,587 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<HBox prefHeight="720.0" prefWidth="1280.0" styleClass="root-container" stylesheets="@Primary.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.desktop_app.PrimaryController">
+    
+    <!-- Main Content Area (Left Side - Orange Background) -->
+    <StackPane styleClass="content-area" HBox.hgrow="ALWAYS">
+        <!-- Background Image -->
+        <ImageView fitHeight="720.0" fitWidth="1024.0" preserveRatio="false">
+            <image>
+                <Image url="@Background.png" />
+            </image>
+        </ImageView>
+        
+        <!-- Buttons Grid Overlay -->
+        <GridPane fx:id="raisia" alignment="CENTER" hgap="40" styleClass="buttons-grid" vgap="40" visible="false">
+            <padding>
+                <Insets bottom="200" left="80" right="80" top="80" />
+            </padding>
+            
+            <!-- Top Row Buttons -->
+            <Button onAction="#handleRealEstateDrawings" prefHeight="60" prefWidth="220" styleClass="main-button" text="رسومات عقارية" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+            
+            <Button onAction="#handleOtherServices" prefHeight="60" prefWidth="220" styleClass="main-button" text="خدمات أخرى" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+            
+            <Button onAction="#handleFiles" prefHeight="60" prefWidth="220" styleClass="main-button" text="الملفات" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+            
+            <!-- Bottom Center Button -->
+            <Button onAction="#handleInvoices" prefHeight="60" prefWidth="220" styleClass="main-button" text="الفواتير" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            
+            <columnConstraints>
+                <ColumnConstraints hgrow="SOMETIMES" minWidth="200" />
+                <ColumnConstraints hgrow="SOMETIMES" minWidth="200" />
+                <ColumnConstraints hgrow="SOMETIMES" minWidth="200" />
+            </columnConstraints>
+            
+            <rowConstraints>
+                <RowConstraints minHeight="100" vgrow="SOMETIMES" />
+                <RowConstraints minHeight="100" vgrow="SOMETIMES" />
+            </rowConstraints>
+        </GridPane>
+      <AnchorPane fx:id="milafat" nodeOrientation="RIGHT_TO_LEFT" prefHeight="200.0" prefWidth="200.0" visible="false">
+   <children>
+            <AnchorPane fx:id="affichermilaf" prefHeight="200.0" prefWidth="200.0">
+               <children>
+                  <Button layoutX="444.0" layoutY="647.0" mnemonicParsing="false" onAction="#idhafatmilaf" prefHeight="39.0" prefWidth="165.0" styleClass="button-idhafa" text="أضافة">
+               <font>
+                  <Font size="16.0" />
+               </font></Button>
+            <TableView layoutX="59.0" layoutY="148.0" opacity="0.89" prefHeight="477.0" prefWidth="940.0" style="-fx-padding: 0;" styleClass="table-view">
+              <columns>
+                <TableColumn prefWidth="88.0" style="-fx-margin: 50;" text="الرقم" />
+                <TableColumn prefWidth="167.0" text="طالب الخدمة" />
+                <TableColumn prefWidth="357.0" text="الموقع" />
+                <TableColumn prefWidth="328.0" text="الرسم العقاري" />
+              </columns>
+            </TableView>
+               </children>
+            </AnchorPane>
+            <AnchorPane fx:id="crudmilaf" prefHeight="720.0" prefWidth="1024.0" style="-fx-background-color: #758CAA;">
+               <children>
+                  <GridPane layoutX="30.0" layoutY="51.0" prefHeight="572.0" prefWidth="962.0" style="-fx-background-radius: 50px; -fx-background-color: #a8bacf;" styleClass="crud_milafat">
+                    <columnConstraints>
+                      <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="50.0" />
+                      <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="150.0" />
+                      <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="50.0" />
+                      <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="150.0" />
+                    </columnConstraints>
+                    <rowConstraints>
+                      <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                      <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                      <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                      <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                    </rowConstraints>
+                     <children>
+                        <VBox prefHeight="200.0" prefWidth="200.0" styleClass="gridpanes" GridPane.columnIndex="3">
+                           <children>
+                              <TextField fx:id="maloumet" styleClass="crudtextfield" />
+                           </children>
+                        </VBox>
+                        <VBox prefHeight="200.0" prefWidth="200.0" styleClass="gridpanes" GridPane.columnIndex="2">
+                           <children>
+                              <Label styleClass="crudlabel" text="معلومات شخصية" />
+                           </children>
+                        </VBox>
+                        <VBox prefHeight="200.0" prefWidth="200.0" styleClass="gridpanes" GridPane.columnIndex="1">
+                           <children>
+                              <TextField fx:id="raqem_milaf" styleClass="crudtextfield" />
+                           </children>
+                        </VBox>
+                        <VBox prefHeight="200.0" prefWidth="200.0" styleClass="gridpanes">
+                           <children>
+                              <Label styleClass="crudlabel" text="الرقم" />
+                           </children>
+                        </VBox>
+                        <VBox prefHeight="200.0" prefWidth="200.0" styleClass="gridpanes" GridPane.columnIndex="3" GridPane.rowIndex="1">
+                           <children>
+                              <TextField fx:id="mawqaa" styleClass="crudtextfield" />
+                           </children>
+                        </VBox>
+                        <VBox prefHeight="200.0" prefWidth="200.0" styleClass="gridpanes" GridPane.columnIndex="2" GridPane.rowIndex="1">
+                           <children>
+                              <Label styleClass="crudlabel" text="الموقع" />
+                           </children>
+                        </VBox>
+                        <VBox prefHeight="200.0" prefWidth="200.0" styleClass="gridpanes" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                           <children>
+                              <TextField fx:id="sana_milaf" styleClass="crudtextfield" />
+                           </children>
+                        </VBox>
+                        <VBox prefHeight="200.0" prefWidth="200.0" styleClass="gridpanes" GridPane.rowIndex="1">
+                           <children>
+                              <Label styleClass="crudlabel" text="السنة" />
+                           </children>
+                        </VBox>
+                        <VBox prefHeight="200.0" prefWidth="200.0" styleClass="gridpanes" GridPane.columnIndex="3" GridPane.rowIndex="2">
+                           <children>
+                              <TextField fx:id="rasmaqari" styleClass="crudtextfield" />
+                           </children>
+                        </VBox>
+                        <VBox prefHeight="200.0" prefWidth="200.0" styleClass="gridpanes" GridPane.columnIndex="2" GridPane.rowIndex="2">
+                           <children>
+                              <Label styleClass="crudlabel" text="رسم عقاري" />
+                           </children>
+                        </VBox>
+                        <VBox prefHeight="200.0" prefWidth="200.0" styleClass="gridpanes" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                           <children>
+                              <TextField fx:id="talebkhedma" styleClass="crudtextfield" />
+                           </children>
+                        </VBox>
+                        <VBox prefHeight="200.0" prefWidth="200.0" styleClass="gridpanes" GridPane.rowIndex="2">
+                           <children>
+                              <Label styleClass="crudlabel" text="طالب الخدمة" />
+                           </children>
+                        </VBox>
+                        <VBox prefHeight="200.0" prefWidth="200.0" styleClass="gridpanes" GridPane.columnIndex="3" GridPane.rowIndex="3">
+                           <children>
+                              <TextField fx:id="molahada" styleClass="crudtextfield" />
+                           </children>
+                        </VBox>
+                        <VBox prefHeight="200.0" prefWidth="200.0" styleClass="gridpanes" GridPane.columnIndex="2" GridPane.rowIndex="3">
+                           <children>
+                              <Label styleClass="crudlabel" text="ملاحظات" />
+                           </children>
+                        </VBox>
+                        <VBox prefHeight="200.0" prefWidth="200.0" styleClass="gridpanes" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                           <children>
+                              <TextField fx:id="mentaraf" styleClass="crudtextfield" />
+                           </children>
+                        </VBox>
+                        <VBox prefHeight="200.0" prefWidth="200.0" styleClass="gridpanes" GridPane.rowIndex="3">
+                           <children>
+                              <Label styleClass="crudlabel" text="من طرف" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </GridPane>
+                  <Button layoutX="235.0" layoutY="637.0" mnemonicParsing="false" onAction="#idhafatmilaf" prefHeight="39.0" prefWidth="165.0" styleClass="button-idhafa" text="أضافة">
+                     <font>
+                        <Font size="16.0" />
+                     </font>
+                  </Button>
+                  <Button layoutX="878.0" layoutY="20.0" mnemonicParsing="false" onAction="#backtomilaf" prefHeight="54.0" prefWidth="56.0" styleClass="button-back" text="X" textFill="WHITE">
+                     <font>
+                        <Font size="16.0" />
+                     </font>
+                  </Button>
+                  <Button layoutX="562.0" layoutY="637.0" mnemonicParsing="false" onAction="#clearmilaf" prefHeight="39.0" prefWidth="165.0" styleClass="button-idhafa" text="Clear">
+                     <font>
+                        <Font size="16.0" />
+                     </font>
+                  </Button>
+               </children>
+            </AnchorPane>
+   </children>
+</AnchorPane>
+      <AnchorPane fx:id="fawatir" nodeOrientation="RIGHT_TO_LEFT" prefHeight="200.0" prefWidth="200.0" visible="false">
+      
+   <children>
+            <AnchorPane fx:id="afficherfawatir" prefHeight="720.0" prefWidth="1024.0">
+               <children>
+            <TableView fx:id="tablefawatir" layoutX="59.0" layoutY="148.0" opacity="0.89" prefHeight="477.0" prefWidth="940.0" style="-fx-padding: 0;" styleClass="table-view">
+              <columns>
+                <TableColumn prefWidth="88.0" style="-fx-margin: 50;" text="Facture N°" />
+                <TableColumn prefWidth="167.0" text=" المعرف الوحيد" />
+                <TableColumn prefWidth="357.0" text="الاسم و اللقب" />
+                <TableColumn prefWidth="328.0" text="تاريخ و الولاية" />
+              </columns>
+            </TableView>
+                  <Button layoutX="444.0" layoutY="647.0" mnemonicParsing="false" onAction="#idhafatfawatir" prefHeight="39.0" prefWidth="165.0" styleClass="button-idhafa" text="أضافة">
+                     <font>
+                        <Font size="16.0" />
+                     </font>
+                  </Button>
+               </children>
+            </AnchorPane>
+            <AnchorPane fx:id="crudfawatir" prefHeight="720.0" prefWidth="1024.0" style="-fx-background-color: #758CAA;">
+               <children>
+                  <AnchorPane fx:id="crudfawatir1" layoutX="178.0" layoutY="47.0" prefHeight="561.0" prefWidth="875.0" visible="false">
+                     <children>
+                        <GridPane layoutX="-12.0" prefHeight="572.0" prefWidth="719.0" style="-fx-background-radius: 50px; -fx-background-color: #a8bacf;" styleClass="crud_fawatir1">
+                           <columnConstraints>
+                              <ColumnConstraints hgrow="SOMETIMES" maxWidth="510.0" minWidth="10.0" prefWidth="300.0" />
+                              <ColumnConstraints hgrow="SOMETIMES" maxWidth="200.0" minWidth="10.0" prefWidth="200.0" />
+                           </columnConstraints>
+                           <rowConstraints>
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                           </rowConstraints>
+                           <children>
+                              <VBox prefHeight="100.0" prefWidth="200.0" styleClass="gridpanes" GridPane.columnIndex="1">
+                                 <children>
+                                    <Label text="Nom du client :    " />
+                                 </children>
+                              </VBox>
+                              <VBox prefHeight="122.0" prefWidth="425.0" styleClass="gridpanes">
+                                 <children>
+                                    <TextField fx:id="nomclientfawatir" maxWidth="401.0" prefHeight="46.0" prefWidth="401.0" styleClass="crudtextfield" />
+                                 </children>
+                              </VBox>
+                              <VBox prefHeight="100.0" prefWidth="200.0" styleClass="gridpanes" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                 <children>
+                                    <Label text="MATRICULE :       " />
+                                 </children>
+                              </VBox>
+                              <VBox prefHeight="100.0" prefWidth="200.0" styleClass="gridpanes" GridPane.rowIndex="1">
+                                 <children>
+                                    <TextField fx:id="matriculeclientfawatir" styleClass="crudtextfield" />
+                                 </children></VBox>
+                              <VBox prefHeight="100.0" prefWidth="200.0" styleClass="gridpanes" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                                 <children>
+                                    <Label text="FACTURE N° :      " />
+                                 </children>
+                              </VBox>
+                              <VBox prefHeight="100.0" prefWidth="200.0" styleClass="gridpanes" GridPane.rowIndex="2">
+                                 <children>
+                                    <TextField fx:id="factureclientfawatir" styleClass="crudtextfield" />
+                                 </children></VBox>
+                              <VBox prefHeight="100.0" prefWidth="200.0" styleClass="gridpanes" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                                 <children>
+                                    <Label text="TUNIS LE :            " />
+                                 </children>
+                              </VBox>
+                              <VBox prefHeight="100.0" prefWidth="200.0" styleClass="gridpanes" GridPane.rowIndex="3">
+                                 <children>
+                                    <TextField fx:id="datefawatir" styleClass="crudtextfield" />
+                                 </children></VBox>
+                           </children>
+                           
+                        </GridPane>
+                     </children>
+                  </AnchorPane>
+                  <Button layoutX="301.0" layoutY="637.0" mnemonicParsing="false" onAction="#nextcrudfawatirbutt" prefHeight="39.0" prefWidth="165.0" styleClass="button-idhafa" text="التالي">
+                     <font>
+                        <Font size="16.0" />
+                     </font>
+                  </Button>
+                  <Button layoutX="586.0" layoutY="637.0" mnemonicParsing="false" onAction="#clearfawatir1" prefHeight="39.0" prefWidth="165.0" styleClass="button-idhafa" text="Clear">
+                     <font>
+                        <Font size="16.0" />
+                     </font>
+                  </Button>
+                  <AnchorPane fx:id="crudfawatir2" layoutX="18.0" layoutY="38.0" prefHeight="671.0" prefWidth="962.0" styleClass="crudfawatirclass">
+                     <children>
+                        <GridPane layoutX="94.0" layoutY="227.0" prefHeight="181.0" prefWidth="804.0" style="-fx-background-color: white; -fx-background-radius: 10;" styleClass="crudfawatirclasstable">
+                          <columnConstraints>
+                            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+               
+                          </columnConstraints>
+                          <rowConstraints>
+                            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                          </rowConstraints>
+                           <children>
+                              <Label prefHeight="40.0" prefWidth="202.0" text="QTé        " GridPane.columnIndex="3">
+                                 <font>
+                                    <Font size="28.0" />
+                                 </font>
+                              </Label>
+                              <Label prefHeight="40.0" prefWidth="215.0" text="T.TVA        " GridPane.columnIndex="2">
+                                 <font>
+                                    <Font size="28.0" />
+                                 </font>
+                              </Label>
+                              <Label prefHeight="40.0" prefWidth="202.0" text="P.U.H.T       " GridPane.columnIndex="1">
+                                 <font>
+                                    <Font size="28.0" />
+                                 </font>
+                              </Label>
+                              <Label prefHeight="40.0" prefWidth="207.0" text="PTHT        ">
+                                 <font>
+                                    <Font size="28.0" />
+                                 </font>
+                              </Label>
+                              <TextField prefHeight="93.0" prefWidth="201.0" GridPane.columnIndex="3" GridPane.rowIndex="1">
+                                 <font>
+                                    <Font size="20.0" />
+                                 </font></TextField>
+                              <TextField disable="true" prefHeight="104.0" prefWidth="201.0" GridPane.columnIndex="2" GridPane.rowIndex="1">
+                                 <font>
+                                    <Font size="20.0" />
+                                 </font></TextField>
+                              <TextField prefHeight="110.0" prefWidth="201.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                 <font>
+                                    <Font size="20.0" />
+                                 </font></TextField>
+                              <TextField disable="true" prefHeight="114.0" prefWidth="201.0" GridPane.rowIndex="1">
+                                 <font>
+                                    <Font size="20.0" />
+                                 </font></TextField>
+                           </children>
+                        </GridPane>
+                        <Label layoutX="591.0" layoutY="533.0" prefHeight="40.0" prefWidth="190.0" text="Net à Payer :" textAlignment="CENTER">
+                           <font>
+                              <Font size="21.0" />
+                           </font></Label>
+                        <TextArea layoutX="89.0" layoutY="34.0" prefHeight="134.0" prefWidth="503.0">
+                           <font>
+                              <Font size="20.0" />
+                           </font></TextArea>
+                        <Label layoutX="716.0" layoutY="86.0" prefHeight="40.0" prefWidth="165.0" text="désignation : ">
+                           <font>
+                              <Font size="24.0" />
+                           </font></Label>
+                        <Button layoutX="747.0" layoutY="445.0" mnemonicParsing="false" text="&lt;">
+                           <font>
+                              <Font size="20.0" />
+                           </font>
+                        </Button>
+                        <Button layoutX="203.0" layoutY="445.0" mnemonicParsing="false" text="&gt;">
+                           <font>
+                              <Font size="20.0" />
+                           </font>
+                        </Button>
+                        <Label layoutX="914.0" layoutY="336.0" prefHeight="40.0" prefWidth="41.0" style="-fx-background-color: white; -fx-background-radius: 30;" text="1  ">
+                           <font>
+                              <Font size="26.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </AnchorPane>
+                  <Button layoutX="789.0" layoutY="20.0" mnemonicParsing="false" onAction="#backtofawatir" prefHeight="54.0" prefWidth="56.0" styleClass="button-back" text="X" textFill="WHITE">
+                     <font>
+                        <Font size="16.0" />
+                     </font>
+                  </Button>
+               </children>
+            </AnchorPane>
+   </children>
+   
+</AnchorPane>
+<AnchorPane fx:id="khadamet_ukhra" nodeOrientation="RIGHT_TO_LEFT" prefHeight="200.0" prefWidth="200.0" visible="false">
+   <children>
+            <AnchorPane fx:id="affichekhadamat" prefHeight="720.0" prefWidth="1053.0" visible="false">
+               <children>
+            <TableView layoutX="59.0" layoutY="148.0" opacity="0.89" prefHeight="477.0" prefWidth="940.0" style="-fx-padding: 0;" styleClass="table-view">
+              <columns>
+                <TableColumn prefWidth="288.79998779296875" style="-fx-margin: 50;" text="نوع الخدمة" />
+                <TableColumn prefWidth="132.00006103515625" text="الاسم" />
+                <TableColumn prefWidth="193.5999755859375" text="الموقع" />
+                <TableColumn prefWidth="132.0" text="رقم الهاتف" />
+                <TableColumn minWidth="0.0" prefWidth="196.79998779296875" text="السعر" />
+              </columns>
+            </TableView>
+                  <Button layoutX="444.0" layoutY="647.0" mnemonicParsing="false" onAction="#idhafatkhadamat" prefHeight="39.0" prefWidth="165.0" styleClass="button-idhafa" text="أضافة">
+                     <font>
+                        <Font size="16.0" />
+                     </font>
+                  </Button>
+               </children>
+            </AnchorPane>
+            <AnchorPane fx:id="crudkhadamat" prefHeight="720.0" prefWidth="1053.0" style="-fx-background-color: #758CAA;">
+               <children>
+                  <GridPane layoutX="18.0" layoutY="210.0" prefHeight="299.0" prefWidth="999.0" style="-fx-background-radius: 50; -fx-background-color: #a8bacf;" styleClass="crud_khadamat">
+                    <columnConstraints>
+                      <ColumnConstraints hgrow="SOMETIMES" maxWidth="502.0" minWidth="10.0" prefWidth="502.0" />
+                      <ColumnConstraints hgrow="SOMETIMES" maxWidth="499.0" minWidth="10.0" prefWidth="497.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" maxWidth="502.0" minWidth="10.0" prefWidth="502.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" maxWidth="499.0" minWidth="10.0" prefWidth="497.0" />
+                    </columnConstraints>
+                    <rowConstraints>
+                      <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                      <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                      
+                    </rowConstraints>
+                     <children>
+                        <VBox prefHeight="150.0" prefWidth="292.0" styleClass="gridpanes" GridPane.columnIndex="3">
+                           <children>
+                              <TextField fx:id="khedmamawqaa" prefHeight="46.0" prefWidth="228.0" styleClass="crudtextfield" />
+                           </children></VBox>
+                        <VBox prefHeight="200.0" prefWidth="100.0" styleClass="gridpanes" GridPane.columnIndex="2">
+                           <children>
+                              <Label text="             الموقع :" />
+                           </children></VBox>
+                        <VBox prefHeight="150.0" prefWidth="366.0" styleClass="gridpanes" GridPane.columnIndex="1">
+                           <children>
+                              <TextField fx:id="khedmatype" styleClass="crudtextfield" />
+                           </children></VBox>
+                        <VBox prefHeight="200.0" prefWidth="100.0" styleClass="gridpanes">
+                           <children>
+                              <Label text="        نوع الخدمة :" />
+                           </children></VBox>
+                        <VBox prefHeight="200.0" prefWidth="100.0" styleClass="gridpanes" GridPane.columnIndex="3" GridPane.rowIndex="1">
+                           <children>
+                              <TextField fx:id="khedmaraqmtalifun" styleClass="crudtextfield" />
+                           </children></VBox>
+                        <VBox prefHeight="200.0" prefWidth="100.0" styleClass="gridpanes" GridPane.columnIndex="2" GridPane.rowIndex="1">
+                           <children>
+                              <Label text="            رقم الهاتف :" />
+                           </children></VBox>
+                        <VBox prefHeight="200.0" prefWidth="100.0" styleClass="gridpanes" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                           <children>
+                              <TextField fx:id="esmkhedma" styleClass="crudtextfield" />
+                           </children></VBox>
+                        <VBox prefHeight="200.0" prefWidth="100.0" styleClass="gridpanes" GridPane.rowIndex="1">
+                           <children>
+                              <Label text="           الاسم :" />
+                           </children></VBox>
+                     </children>
+                  </GridPane>
+                  <TextField fx:id="khedmaprix" layoutX="524.0" layoutY="535.0" styleClass="crudtextfield" />
+                  <Label layoutX="364.0" layoutY="520.0" prefHeight="70.0" prefWidth="108.0" styleClass="gridpanes" text="السعر" />
+                  <Button fx:id="idhafatkhadamat1" layoutX="306.0" layoutY="647.0" mnemonicParsing="false" prefHeight="39.0" prefWidth="165.0" styleClass="button-idhafa" text="أضافة">
+                     <font>
+                        <Font size="16.0" />
+                     </font>
+                  </Button>
+                  <Button layoutX="633.0" layoutY="647.0" mnemonicParsing="false" onAction="#clearkhadamat" prefHeight="39.0" prefWidth="165.0" styleClass="button-idhafa" text="Clear">
+                     <font>
+                        <Font size="16.0" />
+                     </font>
+                  </Button>
+                  <Button fx:id="backtokhadamat" layoutX="875.0" layoutY="180.0" mnemonicParsing="false" onAction="#backtokhadamat" prefHeight="54.0" prefWidth="56.0" styleClass="button-back" text="X" textFill="WHITE">
+                     <font>
+                        <Font size="16.0" />
+                     </font>
+                  </Button>
+               </children>
+            </AnchorPane>
+   </children>
+</AnchorPane>
+<AnchorPane fx:id="rousoum" nodeOrientation="RIGHT_TO_LEFT" prefHeight="200.0" prefWidth="200.0">
+         <children>
+            <AnchorPane fx:id="afficherrousoum" prefHeight="477.0" prefWidth="814.0" visible="false">
+               <children>
+                  <TableView layoutX="59.0" layoutY="148.0" opacity="0.89" prefHeight="477.0" prefWidth="940.0" style="-fx-padding: 0;" styleClass="table-view">
+                     <columns>
+                        <TableColumn prefWidth="146.0" style="-fx-margin: 50;" text="الرقم" />
+                        <TableColumn prefWidth="340.0" text="الرسم العقاري" />
+                        <TableColumn prefWidth="187.0" text="الولاية" />
+                        <TableColumn prefWidth="267.0" text="المنطقة" />
+                     </columns>
+                  </TableView>
+                  <Button layoutX="444.0" layoutY="647.0" mnemonicParsing="false" onAction="#idhafatrousoum" prefHeight="39.0" prefWidth="165.0" styleClass="button-idhafa" text="أضافة">
+                     <font>
+                        <Font size="16.0" />
+                     </font>
+                  </Button>
+               </children>
+            </AnchorPane>
+            <AnchorPane fx:id="crudrousoum" prefHeight="720.0" prefWidth="1053.0" style="-fx-background-color: #758CAA;">
+               <children>
+                  <GridPane layoutX="18.0" layoutY="210.0" prefHeight="299.0" prefWidth="999.0" style="-fx-background-radius: 50; -fx-background-color: #a8bacf;" styleClass="crud_khadamat">
+                     <columnConstraints>
+                        <ColumnConstraints hgrow="SOMETIMES" maxWidth="502.0" minWidth="10.0" prefWidth="502.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" maxWidth="499.0" minWidth="10.0" prefWidth="497.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" maxWidth="502.0" minWidth="10.0" prefWidth="502.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" maxWidth="499.0" minWidth="10.0" prefWidth="497.0" />
+                     </columnConstraints>
+                     <rowConstraints>
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                     </rowConstraints>
+                     <children>
+                        <VBox prefHeight="150.0" prefWidth="292.0" styleClass="gridpanes" GridPane.columnIndex="3">
+                           <children>
+                              <TextField fx:id="rasmwileya" prefHeight="46.0" prefWidth="228.0" styleClass="crudtextfield" />
+                           </children>
+                        </VBox>
+                        <VBox prefHeight="200.0" prefWidth="100.0" styleClass="gridpanes" GridPane.columnIndex="2">
+                           <children>
+                              <Label text="             الولاية :" />
+                           </children>
+                        </VBox>
+                        <VBox prefHeight="150.0" prefWidth="366.0" styleClass="gridpanes" GridPane.columnIndex="1">
+                           <children>
+                              <TextField fx:id="rasmraqm" styleClass="crudtextfield" />
+                           </children>
+                        </VBox>
+                        <VBox prefHeight="200.0" prefWidth="100.0" styleClass="gridpanes">
+                           <children>
+                              <Label text="        الرقم :" />
+                           </children>
+                        </VBox>
+                        <VBox prefHeight="200.0" prefWidth="100.0" styleClass="gridpanes" GridPane.columnIndex="3" GridPane.rowIndex="1">
+                           <children>
+                              <TextField fx:id="rasmmentaqa" styleClass="crudtextfield" />
+                           </children>
+                        </VBox>
+                        <VBox prefHeight="200.0" prefWidth="100.0" styleClass="gridpanes" GridPane.columnIndex="2" GridPane.rowIndex="1">
+                           <children>
+                              <Label text="            المنطقة :" />
+                           </children>
+                        </VBox>
+                        <VBox prefHeight="200.0" prefWidth="100.0" styleClass="gridpanes" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                           <children>
+                              <TextField fx:id="rasmaqariprimary" styleClass="crudtextfield" />
+                           </children>
+                        </VBox>
+                        <VBox prefHeight="200.0" prefWidth="100.0" styleClass="gridpanes" GridPane.rowIndex="1">
+                           <children>
+                              <Label text="           الرسم العقاري :" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </GridPane>
+                  <Button fx:id="idhafatkhadamat11" layoutX="247.0" layoutY="647.0" mnemonicParsing="false" prefHeight="39.0" prefWidth="165.0" styleClass="button-idhafa" text="أضافة">
+                     <font>
+                        <Font size="16.0" />
+                     </font>
+                  </Button>
+                  <Button fx:id="idhafatkhadamat111" layoutX="572.0" layoutY="647.0" mnemonicParsing="false" onAction="#clearrousoum" prefHeight="39.0" prefWidth="165.0" styleClass="button-idhafa" text="Clear">
+                     <font>
+                        <Font size="16.0" />
+                     </font>
+                  </Button>
+                  <Button fx:id="backtokhadamat1" layoutX="875.0" layoutY="180.0" mnemonicParsing="false" onAction="#backtorousoum" prefHeight="54.0" prefWidth="56.0" styleClass="button-back" text="X" textFill="WHITE">
+                     <font>
+                        <Font size="16.0" />
+                     </font>
+                  </Button>
+               </children>
+            </AnchorPane>
+         </children>
+</AnchorPane>
+    </StackPane>
+    
+    <!-- Navigation Sidebar (Right Side) -->
+    <VBox prefWidth="256.0" spacing="0" styleClass="sidebar">
+        <!-- Logo Section -->
+        <StackPane styleClass="logo-container" VBox.vgrow="NEVER">
+            <VBox.margin>
+                <Insets bottom="30" />
+            </VBox.margin>
+            <ImageView fitHeight="136.0" fitWidth="165.0" preserveRatio="true">
+                <image>
+                    <Image url="@icon.jpeg" />
+                </image>
+            </ImageView>
+        </StackPane>
+        
+        <!-- Navigation Buttons -->
+        <VBox spacing="0" styleClass="nav-buttons-container" VBox.vgrow="ALWAYS">
+            <Button fx:id="navHome" maxWidth="Infinity" onAction="#navigateToHome" styleClass="nav-button, nav-button-active" text="الواجهة الرئيسية" />
+            
+            <Button fx:id="navFiles" maxWidth="Infinity" onAction="#navigateToFiles" styleClass="nav-button" text="الملفات" />
+            
+            <Button fx:id="navInvoices" maxWidth="Infinity" onAction="#navigateToInvoices" styleClass="nav-button" text="الفواتير" />
+            
+            <Button fx:id="navOtherServices" maxWidth="Infinity" onAction="#navigateToOtherServices" styleClass="nav-button" text="خدمات أخرى" />
+            
+            <Button fx:id="navRealEstateFees" maxWidth="Infinity" onAction="#navigateToRealEstateFees" styleClass="nav-button" text="الرسوم العقارية" />
+        </VBox>
+    </VBox>
+</HBox>
