@@ -172,7 +172,7 @@
                         </VBox>
                      </children>
                   </GridPane>
-                  <Button layoutX="235.0" layoutY="637.0" mnemonicParsing="false" onAction="#idhafatmilaf" prefHeight="39.0" prefWidth="165.0" styleClass="button-idhafa" text="أضافة">
+                  <Button layoutX="235.0" layoutY="637.0" mnemonicParsing="false" onAction="#savemilaf" prefHeight="39.0" prefWidth="165.0" styleClass="button-idhafa" text="أضافة">
                      <font>
                         <Font size="16.0" />
                      </font>
@@ -375,7 +375,7 @@
    <children>
             <AnchorPane fx:id="affichekhadamat" prefHeight="720.0" prefWidth="1053.0" visible="false">
                <children>
-            <TableView layoutX="59.0" layoutY="148.0" opacity="0.89" prefHeight="477.0" prefWidth="940.0" style="-fx-padding: 0;" styleClass="table-view">
+            <TableView fx:id="tablekhadamat" layoutX="59.0" layoutY="148.0" opacity="0.89" prefHeight="477.0" prefWidth="940.0" style="-fx-padding: 0;" styleClass="table-view">
               <columns>
                 <TableColumn prefWidth="288.79998779296875" style="-fx-margin: 50;" text="نوع الخدمة" />
                 <TableColumn prefWidth="132.00006103515625" text="الاسم" />
@@ -442,7 +442,7 @@
                   </GridPane>
                   <TextField fx:id="khedmaprix" layoutX="524.0" layoutY="535.0" styleClass="crudtextfield" />
                   <Label layoutX="364.0" layoutY="520.0" prefHeight="70.0" prefWidth="108.0" styleClass="gridpanes" text="السعر" />
-                  <Button fx:id="idhafatkhadamat1" layoutX="306.0" layoutY="647.0" mnemonicParsing="false" prefHeight="39.0" prefWidth="165.0" styleClass="button-idhafa" text="أضافة">
+                  <Button fx:id="idhafatkhadamat1" layoutX="306.0" layoutY="647.0" mnemonicParsing="false" onAction="#savekhadamat" prefHeight="39.0" prefWidth="165.0" styleClass="button-idhafa" text="أضافة">
                      <font>
                         <Font size="16.0" />
                      </font>
@@ -465,7 +465,7 @@
          <children>
             <AnchorPane fx:id="afficherrousoum" prefHeight="477.0" prefWidth="814.0" visible="false">
                <children>
-                  <TableView layoutX="59.0" layoutY="148.0" opacity="0.89" prefHeight="477.0" prefWidth="940.0" style="-fx-padding: 0;" styleClass="table-view">
+                  <TableView fx:id="tablerousoum" layoutX="59.0" layoutY="148.0" opacity="0.89" prefHeight="477.0" prefWidth="940.0" style="-fx-padding: 0;" styleClass="table-view">
                      <columns>
                         <TableColumn prefWidth="146.0" style="-fx-margin: 50;" text="الرقم" />
                         <TableColumn prefWidth="340.0" text="الرسم العقاري" />
@@ -536,7 +536,7 @@
                         </VBox>
                      </children>
                   </GridPane>
-                  <Button fx:id="idhafatkhadamat11" layoutX="247.0" layoutY="647.0" mnemonicParsing="false" prefHeight="39.0" prefWidth="165.0" styleClass="button-idhafa" text="أضافة">
+                  <Button fx:id="idhafatkhadamat11" layoutX="247.0" layoutY="647.0" mnemonicParsing="false" onAction="#saverousoum" prefHeight="39.0" prefWidth="165.0" styleClass="button-idhafa" text="أضافة">
                      <font>
                         <Font size="16.0" />
                      </font>
