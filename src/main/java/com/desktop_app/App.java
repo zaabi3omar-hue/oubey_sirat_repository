@@ -17,8 +17,8 @@ public class App extends Application {
 
     @Override
     public void start(Stage stage) throws IOException {
-        // Load Primary.fxml (note the capital P to match your filename)
-        scene = new Scene(loadFXML("Primary"), 1280, 720);
+        // Load primary.fxml (nom du fichier en minuscules)
+        scene = new Scene(loadFXML("primary"), 1280, 800);
         
         // Set the scene to the stage
         stage.setScene(scene);
